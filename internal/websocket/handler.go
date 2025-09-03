@@ -2,6 +2,7 @@ package websocket
 
 import (
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"time"
 
@@ -31,6 +32,7 @@ func NewUpgrader() *websocket.Upgrader {
 
 // HandleConnection upgrades and manages a client connection lifecycle.
 func HandleConnection(cm *ConnectionManager, username string, conn *websocket.Conn) {
+	fmt.Printf("[ws] connect: %s\n", username)
 	client := NewClient(username, conn)
 	cmsend := func(ev Event) {
 		b, _ := json.Marshal(ev)
@@ -71,6 +73,7 @@ func writer(c *Client) {
 func reader(cm *ConnectionManager, c *Client) {
 	defer func() {
 		cm.Unregister(c.UserID)
+		fmt.Printf("[ws] disconnect: %s\n", c.UserID)
 		cm.Broadcast(mustJSON(Event{Type: "presence", Author: c.UserID, Content: "left"}))
 		_ = c.Conn.Close()
 	}()
@@ -110,13 +113,9 @@ func reader(cm *ConnectionManager, c *Client) {
 				case rcpt.Send <- b:
 				default:
 				}
+				fmt.Printf("[ws] %s -> %s: %q\n", ev.Author, ev.To, ev.Content)
 			}
-			// echo to sender for consistency
-			b, _ := json.Marshal(ev)
-			select {
-			case c.Send <- b:
-			default:
-			}
+			// do not echo back to sender; sender already renders locally
 		case "list":
 			// send current users list
 			b, _ := json.Marshal(Event{Type: "users", Users: cm.ListUsers()})

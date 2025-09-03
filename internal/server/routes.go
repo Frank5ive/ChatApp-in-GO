@@ -1,6 +1,7 @@
 package server
 
 import (
+	"encoding/json"
 	"net/http"
 
 	"github.com/Frank5ive/ChatApp-in-GO/internal/handlers"
@@ -13,6 +14,14 @@ func (s *Server) RegisterRoutes() http.Handler {
 
 	// Health check endpoint
 	router.HandleFunc("/ping", handlers.HealthCheckHandler)
+
+	// Users (debug) endpoint - returns connected users
+	router.HandleFunc("/users", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(map[string]interface{}{
+			"users": s.connManager.ListUsers(),
+		})
+	})
 
 	// WebSocket endpoint
 	router.HandleFunc("/ws", func(w http.ResponseWriter, r *http.Request) {

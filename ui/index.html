@@ -12,48 +12,51 @@
         <h1>Go Chat</h1>
         <p>Please enter a username to start chatting.</p>
         <form id="welcome-form">
-            <div>
-                <label for="username">Username</label>
-                <input id="username" type="text" autocomplete="off" required />
-            </div>
-            <button type="submit">Login</button>
+            <input id="username" type="text" autocomplete="off" required placeholder="Your username" />
+            <button type="submit">Start Chatting</button>
         </form>
     </div>
 
     <div id="chat-screen" class="hidden">
         <div class="chat-app">
-            <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
-            <div class="overlay" id="overlay"></div>
-            <aside class="sidebar" id="sidebar">
-                <div class="sidebar-header">
+
+            <!-- This view shows the list of users and ongoing chats -->
+            <div id="chat-list-view">
+                <div class="chat-list-view-header">
                     <div class="app-title">Go Chat</div>
                     <div id="current-user" class="current-user">@guest</div>
                 </div>
-                <div class="sidebar-section">
+                <div class="tabs" id="list-tabs" role="tablist" aria-label="List Tabs">
+                    <button id="tab-users" class="tab active" role="tab" aria-selected="true" aria-controls="users-section">Users</button>
+                    <button id="tab-chats" class="tab" role="tab" aria-selected="false" aria-controls="chats-section">Chats</button>
+                </div>
+                <div class="list-container">
                     <div class="section-title">Users</div>
-                    <ul id="user-list" class="user-list"></ul>
-                </div>
-                <div class="sidebar-section">
+                    <ul id="user-list" class="user-list" aria-label="Users" id="users-section"></ul>
                     <div class="section-title">Chats</div>
-                    <ul id="chat-list" class="chat-list"></ul>
+                    <ul id="chat-list" class="chat-list" aria-label="Chats" id="chats-section"></ul>
                 </div>
-            </aside>
-            <main class="chat-main">
+            </div>
+
+            <!-- This view shows the actual chat messages and input form -->
+            <div id="chat-box-view">
                 <header class="chat-header">
+                    <button class="back-button" id="back-to-list">&#8592;</button>
                     <div class="chat-meta">
-                        <div id="chat-title" class="chat-title">General</div>
-                        <div id="chat-subtitle" class="chat-subtitle">Say hello 👋</div>
+                        <div id="chat-title" class="chat-title">Select a Chat</div>
+                        <div id="chat-subtitle" class="chat-subtitle"></div>
                     </div>
-                    <div class="connection-status" id="connection-status" data-status="disconnected">● Disconnected</div>
+                    <div class="connection-status" id="connection-status" data-status="disconnected">Disconnected</div>
                 </header>
-                <section id="chat-box" class="chat-box" aria-live="polite" aria-label="Message history">
+                <section id="chat-box" class="chat-box" aria-live="polite">
                     <ul id="messages" class="messages"></ul>
                 </section>
                 <form id="chat-form" class="chat-form" autocomplete="off">
                     <input id="message-input" type="text" placeholder="Type a message..." aria-label="Message" />
-                    <button id="send-button" type="submit" aria-label="Send message">Send</button>
+                    <button id="send-button" type="submit" aria-label="Send message">&#10148;</button>
                 </form>
-            </main>
+            </div>
+
         </div>
     </div>
 
