@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go Chat</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="welcome-screen">
+        <h1>Go Chat</h1>
+        <p>Please enter a username to start chatting.</p>
+        <form id="welcome-form">
+            <div>
+                <label for="username">Username</label>
+                <input id="username" type="text" autocomplete="off" required />
+            </div>
+            <button type="submit">Login</button>
+        </form>
+    </div>
+
+    <div id="chat-screen" class="hidden">
+        <div class="chat-app">
+            <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+            <div class="overlay" id="overlay"></div>
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <div class="app-title">Go Chat</div>
+                    <div id="current-user" class="current-user">@guest</div>
+                </div>
+                <div class="sidebar-section">
+                    <div class="section-title">Users</div>
+                    <ul id="user-list" class="user-list"></ul>
+                </div>
+                <div class="sidebar-section">
+                    <div class="section-title">Chats</div>
+                    <ul id="chat-list" class="chat-list"></ul>
+                </div>
+            </aside>
+            <main class="chat-main">
+                <header class="chat-header">
+                    <div class="chat-meta">
+                        <div id="chat-title" class="chat-title">General</div>
+                        <div id="chat-subtitle" class="chat-subtitle">Say hello 👋</div>
+                    </div>
+                    <div class="connection-status" id="connection-status" data-status="disconnected">● Disconnected</div>
+                </header>
+                <section id="chat-box" class="chat-box" aria-live="polite" aria-label="Message history">
+                    <ul id="messages" class="messages"></ul>
+                </section>
+                <form id="chat-form" class="chat-form" autocomplete="off">
+                    <input id="message-input" type="text" placeholder="Type a message..." aria-label="Message" />
+                    <button id="send-button" type="submit" aria-label="Send message">Send</button>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
